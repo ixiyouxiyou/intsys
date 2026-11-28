@@ -1,0 +1,14 @@
+# LR0 experiment harness — pinned dependency versions (the exact ones used).
+# Install with:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+# (torch is installed from the CPU wheel index to keep the download small.)
+
+torch==2.15.0+cpu
+scikit-learn==1.9.1
+optuna==5.1.0
+mlflow==3.18.0
+PyYAML==6.0.4
+numpy==2.4.6
+pandas==3.1.1
+matplotlib==3.11.2

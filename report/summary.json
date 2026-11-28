@@ -1,0 +1,96 @@
+{
+  "repeatability": {
+    "n_runs": 2,
+    "run_a": "rep-s0-20261128-110012-ec9d35",
+    "run_b": "rep-s0-20261128-110029-c8571d",
+    "history_identical_deterministic_cols": true,
+    "predictions_identical": true
+  },
+  "base_seeds": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "val_accs": [
+      0.961111,
+      0.958333,
+      0.955556,
+      0.955556,
+      0.958333,
+      0.952778
+    ],
+    "train_times": [
+      0.506628,
+      0.566089,
+      0.852652,
+      0.504526,
+      0.521061,
+      0.568246
+    ],
+    "min": 0.952778,
+    "median": 0.9569445,
+    "max": 0.961111
+  },
+  "disagreement": {
+    "seed_a": 1,
+    "seed_b": 2,
+    "seed1_correct_seed2_wrong": 1,
+    "seed2_correct_seed1_wrong": 0,
+    "both_correct": 345,
+    "both_wrong": 14
+  },
+  "search": {
+    "n_total": 41,
+    "n_completed": 25,
+    "n_pruned": 16,
+    "n_fail": 0,
+    "epochs_possible": 1230,
+    "epochs_executed": 30,
+    "epochs_pruned": 1200,
+    "mean_epoch_seconds": 0.06554687333333334,
+    "time_saved_seconds": 78.656248,
+    "best_trial_number": 27,
+    "best_value": 0.983333,
+    "best_params": {
+      "lr": 0.01096706713872615,
+      "n_layers": 3,
+      "hidden": 312,
+      "dropout": 0.40156782884996545,
+      "weight_decay": 1.078519278637251e-05,
+      "batch_size": 128
+    },
+    "importances": {
+      "lr": 0.5760452293732293,
+      "batch_size": 0.14191680081620353,
+      "dropout": 0.10445134888276857,
+      "hidden": 0.08538366813866263,
+      "weight_decay": 0.06983773383411473,
+      "n_layers": 0.022365218955021148
+    },
+    "trials_figure": "C:\\Users\\17723\\Desktop\\作业\\没头像\\实验0\\report\\figures\\exp2_trials.png",
+    "importance_figure": "C:\\Users\\17723\\Desktop\\作业\\没头像\\实验0\\report\\figures\\exp2_importance.png"
+  },
+  "final": {
+    "seeds": [],
+    "deltas_val": {
+      "values": [],
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "deltas_test": {
+      "values": [],
+      "median": null,
+      "min": null,
+      "max": null
+    },
+    "rows_val": [],
+    "rows_test": [],
+    "fixed_test": 0,
+    "spoiled_test": 0
+  }
+}

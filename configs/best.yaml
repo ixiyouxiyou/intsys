@@ -1,0 +1,15 @@
+experiment: lr0
+split_seed: 0
+seed: 0
+model:
+  n_layers: 3
+  hidden: 312
+  dropout: 0.40156782884996545
+train:
+  lr: 0.01096706713872615
+  weight_decay: 1.078519278637251e-05
+  batch_size: 128
+  epochs: 30
+runtime:
+  device: cpu
+  num_threads: 1

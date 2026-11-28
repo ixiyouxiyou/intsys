@@ -7,10 +7,12 @@ venv/
 
 # 实验运行产物（Правила п.4.3）
 runs/
+mlruns/
 mlartifacts/
 mlflow.db
 optuna.db
+artifacts/
 
-# 原始数据不提交（只提交 data/manifest.json）
-data/*
-!data/manifest.json
+# 临时文件
+~$*
+*.xlsx
