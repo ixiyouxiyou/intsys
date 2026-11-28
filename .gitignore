@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# 实验运行产物（Правила п.4.3）
+runs/
+mlartifacts/
+mlflow.db
+optuna.db
+
+# 原始数据不提交（只提交 data/manifest.json）
+data/*
+!data/manifest.json
