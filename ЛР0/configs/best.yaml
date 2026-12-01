@@ -2,12 +2,12 @@ experiment: lr0
 split_seed: 0
 seed: 0
 model:
-  n_layers: 3
-  hidden: 312
-  dropout: 0.40156782884996545
+  n_layers: 2
+  hidden: 322
+  dropout: 0.4102118907685598
 train:
-  lr: 0.01096706713872615
-  weight_decay: 1.078519278637251e-05
+  lr: 0.003535186530594971
+  weight_decay: 0.00010565552574535939
   batch_size: 128
   epochs: 30
 runtime:

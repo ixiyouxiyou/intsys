@@ -1,139 +1,101 @@
-"""Проверки реализации (ЛР0, п. 3.4).
-
-Запуск:
-    py tests/test_harness.py        # или  pytest tests/ -q
-
-Проверки не входят в таблицы отчёта; они выполняются до экспериментов.
-"""
+"""Проверки реализации ЛР0 (раздел 3.4). Результаты в отчёт не входят."""
 from __future__ import annotations
 
-import csv
-import json
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+import pytest
 
-from harness.config import load_config  # noqa: E402
-from harness.gitutil import require_clean_tree  # noqa: E402
-from harness.trainer import accuracy  # noqa: E402
+import harness
+from harness import accuracy, load_split
 
-
-def test_accuracy():
-    """Точность считается верно: [1,2,3,3] vs [1,2,3,4] -> 0.75."""
-    assert accuracy([1, 2, 3, 3], [1, 2, 3, 4]) == 0.75
+ROOT = Path(__file__).resolve().parent.parent
+PY = sys.executable
 
 
-def test_lr_negative_rejected():
-    """Конфигурация с lr=-1 отклоняется до начала обучения."""
+def run_train(*extra):
+    return subprocess.run(
+        [PY, str(ROOT / "train.py"), "--config", str(ROOT / "configs" / "base.yaml"),
+         "--allow-dirty", *extra],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+
+
+def test_accuracy_example():
+    # 3.4: предсказания [1,2,3,3] при ответах [1,2,3,4] -> 0.75
+    assert accuracy([1, 2, 3, 3], [1, 2, 3, 4]) == pytest.approx(0.75)
+
+
+def test_split_integrity():
+    split = load_split()
+    all_idx = split["train"] + split["val"] + split["test"]
+    assert len(all_idx) == 1797
+    assert len(set(all_idx)) == 1797
+    assert len(split["train"]) == 1077
+    assert len(split["val"]) == 360
+    assert len(split["test"]) == 360
+
+
+def test_lr_negative_rejected(tmp_path):
+    cfg = tmp_path / "bad.yaml"
+    cfg.write_text("experiment: lr0\nseed: 0\n"
+                   "model: {n_layers: 1, hidden: 64, dropout: 0.0}\n"
+                   "train: {lr: -1, weight_decay: 0.0, batch_size: 64, epochs: 30}\n"
+                   "runtime: {device: cpu, num_threads: 1}\n", encoding="utf-8")
+    r = subprocess.run(
+        [PY, str(ROOT / "train.py"), "--config", str(cfg), "--allow-dirty"],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+    assert r.returncode != 0
+    assert "lr" in r.stdout + r.stderr and "должна быть" in r.stdout + r.stderr
+
+
+def _history_metrics(path: Path):
+    """Колонки, воспроизводимые по seed: все, кроме wall-clock времени эпохи."""
+    import csv
+    with open(path, encoding="utf-8") as f:
+        return [(r["epoch"], r["train_loss"], r["val_loss"], r["val_acc"]) for r in csv.DictReader(f)]
+
+
+def test_seed_reproducibility():
+    r0 = run_train("--seed", "0")
+    r0b = run_train("--seed", "0")
+    r1 = run_train("--seed", "1")
+    assert r0.returncode == 0 and r0b.returncode == 0 and r1.returncode == 0
+
+    def run_dir_of(res):
+        line = next(l for l in res.stdout.splitlines() if l.startswith("run_id="))
+        run_id = line.split("val_acc=")[0].replace("run_id=", "").strip()
+        return ROOT / "runs" / run_id
+
+    d0, d0b, d1 = run_dir_of(r0), run_dir_of(r0b), run_dir_of(r1)
+    # метрики по эпохам совпадают побайтово (epoch_time — wall clock, не воспроизводится)
+    assert _history_metrics(d0 / "history.csv") == _history_metrics(d0b / "history.csv")
+    assert (d0 / "predictions.csv").read_text() == (d0b / "predictions.csv").read_text()
+    assert _history_metrics(d0 / "history.csv") != _history_metrics(d1 / "history.csv")
+
+
+def test_metrics_from_predictions():
+    r = run_train("--seed", "0")
+    assert r.returncode == 0
+    run_id = next(l.split("val_acc=")[0].replace("run_id=", "").strip()
+                  for l in r.stdout.splitlines() if l.startswith("run_id="))
+    run_dir = ROOT / "runs" / run_id
+    import csv, json
+    with open(run_dir / "predictions.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    val = [row for row in rows if row["split"] == "val"]
+    acc = sum(1 for r_ in val if r_["y_true"] == r_["y_pred"]) / len(val)
+    metrics = json.loads((run_dir / "metrics.json").read_text(encoding="utf-8"))
+    assert acc == pytest.approx(metrics["val_acc"], abs=1e-6)
+
+
+def test_dirty_tree_rejected():
+    marker = ROOT / "dirty_tmp_test.txt"
+    marker.write_text("x", encoding="utf-8")
     try:
-        load_config(overrides=["train.lr=-1"])
-    except ValueError as exc:
-        assert "positive" in str(exc)
-    else:
-        raise AssertionError("lr=-1 must be rejected before training")
-
-
-def test_clean_tree_guard():
-    """Незакоммиченный файл должен останавливать итоговый запуск."""
-    probe = ROOT / "tests" / "_dirty_probe.txt"
-    probe.write_text("x", encoding="utf-8")
-    try:
-        try:
-            require_clean_tree(allow_dirty=False)
-        except SystemExit:
-            pass
-        else:
-            raise AssertionError("clean-tree guard did not fire on a dirty tree")
+        with pytest.raises(SystemExit):
+            harness.require_clean_tree()
     finally:
-        probe.unlink(missing_ok=True)
-
-
-def _runs(series):
-    out = []
-    for meta in (ROOT / "runs").glob("*/metadata.json"):
-        d = json.loads(meta.read_text(encoding="utf-8"))
-        if d.get("series") == series:
-            out.append((d["start_time"], meta.parent))
-    out.sort()
-    return [d for _, d in out]
-
-
-def _run_train(series, seed, eval_test=False):
-    cmd = [
-        sys.executable, "train.py",
-        "--config", "configs/base.yaml",
-        "--series", series,
-        "--seed", str(seed),
-        "--allow-dirty",
-    ]
-    if eval_test:
-        cmd.append("--eval-test")
-    r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=600)
-    if r.returncode != 0:
-        raise AssertionError(f"train.py failed:\n{r.stdout}\n{r.stderr}")
-    return r
-
-
-def test_metrics_recomputed_from_predictions():
-    """val_acc из metrics.json совпадает с пересчётом из predictions.csv."""
-    _run_train("tst_metrics", 0)
-    d = _runs("tst_metrics")[-1]
-    m = json.loads((d / "metrics.json").read_text(encoding="utf-8"))
-    with open(d / "predictions.csv", encoding="utf-8") as fh:
-        preds = list(csv.DictReader(fh))
-    val = [p for p in preds if p["split"] == "val"]
-    recomputed = sum(1 for p in val if p["y_true"] == p["y_pred"]) / len(val)
-    assert abs(recomputed - m["val_acc"]) < 1e-9, (recomputed, m["val_acc"])
-
-
-def test_reproducible():
-    """seed 0 дважды -> одинаковые файлы; seed 1 -> другие."""
-    det = ["epoch", "train_loss", "val_loss", "val_acc"]
-
-    _run_train("tst_rep", 0)
-    _run_train("tst_rep", 0)
-    a, b = _runs("tst_rep")[-2], _runs("tst_rep")[-1]
-
-    assert (a / "predictions.csv").read_text() == (b / "predictions.csv").read_text()
-    with open(a / "history.csv", encoding="utf-8") as fh:
-        ha = list(csv.DictReader(fh))
-    with open(b / "history.csv", encoding="utf-8") as fh:
-        hb = list(csv.DictReader(fh))
-    ha_det = [{k: r[k] for k in det} for r in ha]
-    hb_det = [{k: r[k] for k in det} for r in hb]
-    assert ha_det == hb_det, "seed 0 twice must produce identical history (deterministic cols)"
-
-    _run_train("tst_rep", 1)
-    c = _runs("tst_rep")[-1]
-    with open(c / "history.csv", encoding="utf-8") as fh:
-        hc = list(csv.DictReader(fh))
-    hc_det = [{k: r[k] for k in det} for r in hc]
-    assert ha_det != hc_det, "seed 1 must produce different history than seed 0"
-
-
-def main():
-    tests = [
-        test_accuracy,
-        test_lr_negative_rejected,
-        test_clean_tree_guard,
-        test_metrics_recomputed_from_predictions,
-        test_reproducible,
-    ]
-    failed = 0
-    for t in tests:
-        try:
-            t()
-            print(f"PASS  {t.__name__}")
-        except Exception as exc:  # noqa: BLE001
-            failed += 1
-            print(f"FAIL  {t.__name__}: {exc!r}")
-    print(f"\n{len(tests) - failed}/{len(tests)} checks passed")
-    if failed:
-        sys.exit(1)
-
-
-if __name__ == "__main__":
-    main()
+        marker.unlink()

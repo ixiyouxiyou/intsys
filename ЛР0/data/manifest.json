@@ -1,14 +1,16 @@
 {
   "digits": {
-    "source": "scikit-learn load_digits (handwritten digits, 8x8, 64 features)",
-    "source_version": "1.9.1",
-    "split_rule": "split_seed=0. First split off test (20%, stratify=y, random_state=0); then split the remainder into train and val (val = 25% of the remainder, stratify=y[rest], random_state=0). Features are divided by 16.",
-    "n_total": 1797,
-    "n_train": 1077,
-    "n_val": 360,
-    "n_test": 360,
-    "n_classes": 10,
-    "split_file": "data\\split.json",
-    "split_sha256": "bd21ec6607d5d36ea2918e5a875493bd518a351d236330d46e44623ac7ea39e6"
+    "source": "scikit-learn sklearn.datasets.load_digits (встроенный набор, скачивание не требуется)",
+    "version": "1.9.1",
+    "n_records": 1797,
+    "description": "рукописные цифры 8x8 (64 признака, значения 0..16); признаки делятся на 16 при загрузке",
+    "split_rule": "stratified: test 20%, затем val 25% от остатка; random_state=0 (split_seed)",
+    "sizes": {
+      "train": 1077,
+      "val": 360,
+      "test": 360
+    },
+    "checks": "части не пересекаются, в сумме 1797, в каждой есть все 10 классов",
+    "sha256_split_json": "ccad008c18ef090231a9a4b493eff9403d76e702fb2959661bf23272955c0716"
   }
 }
