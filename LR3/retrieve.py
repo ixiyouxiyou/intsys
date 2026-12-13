@@ -6,7 +6,7 @@ import numpy as np
 import torch
 from sentence_transformers import SentenceTransformer
 from transformers import AutoTokenizer,AutoModelForSequenceClassification
-ROOT=Path(__file__).parent; D=ROOT.parent/'实验2'/'data'
+ROOT=Path(__file__).parent; D=ROOT.parent/'LR2'/'data'
 CE_NAME='cross-encoder/ms-marco-MiniLM-L6-v2';CE_REV='233902d25c440f23af6f7d6e94d2946bac0bee0a'
 def tok(s):return re.findall(r'[a-z0-9]+',s.lower())
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()

@@ -40,7 +40,7 @@ def main():
     dh=bool(set(d)&set(dr));bh=bool(set(d)&set(br));both+=dh and bh;onlyd+=dh and not bh;onlyb+=bh and not dh;neither+=not dh and not bh;kept+=bool(set(d)&set(r))
    lines.append(f'| {k} | {both} | {onlyd} | {onlyb} | {neither} | {kept}/{len(qids)} |')
   # Verify LR2's dense top-3 feed agrees exactly with this top-3 baseline.
-  lr2runs=ROOT.parent/'实验2'/'runs';dense_answers={}
+  lr2runs=ROOT.parent/'LR2'/'runs';dense_answers={}
   for p in lr2runs.glob('lr2-dev-*/results.jsonl'):
    mp=p.parent/'metadata.json';meta=json.loads(mp.read_text(encoding='utf-8')) if mp.exists() else {}
    if meta.get('role')!='final_dev':continue
@@ -50,7 +50,7 @@ def main():
   matches=sum(dense_answers.get(q)==by[(q,'dense')]['ranked_ids'][:3] for q in dense_answers if (q,'dense') in by)
   lines+=['',f"LR2 与 LR3 Dense top-3 对齐检查：{matches}/{len(dense_answers)}。"]
  # Answer quality; reuse LR2's frozen Dense k=3 responses on dev.
- e2=ROOT.parent/'实验2'/'runs';dense=[]
+ e2=ROOT.parent/'LR2'/'runs';dense=[]
  for p in e2.glob('lr2-dev-*/results.jsonl'):
   mp=p.parent/'metadata.json';meta=json.loads(mp.read_text(encoding='utf-8'))
   if meta.get('role')!='final_dev' or meta.get('status')!='completed':continue

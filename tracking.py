@@ -29,15 +29,15 @@ def track(lab,folder):
   attach_reading_materials(existing[0].info.run_id)
   print(json.dumps({'lab':lab,'source_run_id':tags['source_run_id'],'already_registered':True},ensure_ascii=False));return
  metrics={'record_count':float(len(rows))}
- if rows and 'series' in rows[0] and lab=='实验1':
+ if rows and 'series' in rows[0] and lab.upper()=='LR1':
   lat=[r.get('ttft_s') for r in rows if r.get('ttft_s') is not None];metrics.update({'median_ttft_s':statistics.median(lat) if lat else 0,'mean_total_s':statistics.mean(r['total_s'] for r in rows if r.get('total_s') is not None) if rows else 0})
- if rows and 'mode' in rows[0] and lab=='实验2':
+ if rows and 'mode' in rows[0] and lab.upper()=='LR2':
   for mode in sorted({r['mode'] for r in rows}):
    group=[r for r in rows if r['mode']==mode];metrics['accuracy_'+mode]=sum(r.get('correct',False) for r in group)/len(group);metrics['parse_success_'+mode]=sum(r.get('parse_status') in ('ok','normalized_empty_doc_id') for r in group)/len(group)
- if rows and 'variant' in rows[0] and lab=='实验3':
+ if rows and 'variant' in rows[0] and lab.upper()=='LR3':
   for variant in sorted({r['variant'] for r in rows}):
    group=[r for r in rows if r['variant']==variant];metrics['mrr3_'+variant]=statistics.mean(r['mrr3'] for r in group);metrics['recall20_'+variant]=statistics.mean(r['recall20'] for r in group)
- if rows and 'strategy' in rows[0] and lab=='实验4':
+ if rows and 'strategy' in rows[0] and lab.upper()=='LR4':
   for mode in sorted({r['strategy'] for r in rows}):
    group=[r for r in rows if r['strategy']==mode];metrics['success_rate_'+mode]=sum(r.get('success',False) for r in group)/len(group)
  with mlflow.start_run(run_name=meta.get('run_id',path.name)):

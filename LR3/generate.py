@@ -6,7 +6,7 @@ import numpy as np
 from openai import OpenAI
 from sentence_transformers import SentenceTransformer
 from transformers import AutoTokenizer
-ROOT=Path(__file__).parent; E2=ROOT.parent/'实验2'; sys.path.insert(0,str(E2)); import run_rag as rag
+ROOT=Path(__file__).parent; E2=ROOT.parent/'LR2'; sys.path.insert(0,str(E2)); import run_rag as rag
 MODEL=rag.MODEL;BASE=rag.BASE
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
