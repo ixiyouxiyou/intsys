@@ -1,0 +1,12 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "dimension": 384,
+  "normalized": true,
+  "max_seq_length": 256,
+  "documents": 5183,
+  "corpus_sha256": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62",
+  "matrix_sha256": "2a09d8830abf7ce869fdfbaa71bc176ec62b874b8e715f3249c70bf829939650",
+  "text_rule": "title + newline + abstract sentences joined by spaces",
+  "device": "cpu"
+}

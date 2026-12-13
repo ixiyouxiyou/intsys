@@ -1,0 +1,12 @@
+{
+  "source": "Project Gutenberg eBook #1342, Pride and Prejudice",
+  "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+  "downloaded_at_utc": "2026-12-10T12:09:45.150988+00:00",
+  "text_sha256": "3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75",
+  "bytes": 772386,
+  "tokenizer": "Qwen/Qwen2.5-3B-Instruct",
+  "tokenizer_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "tokenizer_vocab_size": 151665,
+  "expected_prompt_lengths": "measured by tokenizer.apply_chat_template over user prompts; server usage.prompt_tokens stored per request",
+  "runs": []
+}

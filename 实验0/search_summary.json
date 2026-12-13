@@ -1,0 +1,21 @@
+{
+  "study": "lr0_search",
+  "total_trials": 40,
+  "states": {
+    "RUNNING": 0,
+    "COMPLETE": 18,
+    "PRUNED": 22,
+    "FAIL": 0,
+    "WAITING": 0
+  },
+  "best_trial": 16,
+  "best_value": 0.9750000238418579,
+  "best_params": {
+    "n_layers": 2,
+    "hidden": 476,
+    "dropout": 0.4912568580464095,
+    "lr": 0.01176934483518966,
+    "weight_decay": 2.7897020786759427e-05,
+    "batch_size": 64
+  }
+}

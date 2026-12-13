@@ -1,0 +1,1 @@
+Classify this scientific claim using your own knowledge. SUPPORT means the claim is supported by scientific evidence; CONTRADICT means scientific evidence refutes it; NOINFO means you cannot determine either. Since no documents are supplied, return a null doc_id and an empty sentences list. Do not guess when uncertain. Keep the answer concise and follow the required JSON schema.

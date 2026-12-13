@@ -1,0 +1,13 @@
+provider: ollama
+base_url: http://localhost:11434/v1
+api_key_env: OLLAMA_API_KEY
+model: qwen2.5-lab
+context_length: 32768
+temperature: 0
+max_tokens: 1024
+notes:
+  server: Ollama 0.40.21
+  model: Qwen2.5-3B-Instruct (quantized Ollama artifact, 1.9 GB)
+  model_digest: 48b5c57de40c
+  hardware: NVIDIA GeForce RTX 5060 Laptop GPU, 8 GB VRAM
+  verified: OpenAI-compatible JSON Schema and structured tool_calls; 100% GPU at context 32768

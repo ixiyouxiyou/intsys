@@ -1,0 +1,23 @@
+{
+  "rule": "max dev MRR@3; tie: max dev Recall@3; tie: simpler method (BM25 < RRF < RRF+CE)",
+  "selected": "rrf_ce",
+  "dev_metrics": {
+    "bm25": {
+      "mrr3": 0.7,
+      "recall3": 0.7652777777777777,
+      "n": 60
+    },
+    "rrf": {
+      "mrr3": 0.7055555555555556,
+      "recall3": 0.8102777777777778,
+      "n": 60
+    },
+    "rrf_ce": {
+      "mrr3": 0.7972222222222223,
+      "recall3": 0.8444444444444444,
+      "n": 60
+    }
+  },
+  "dev_rankings_sha256": "3b7ac397f775c018ad083e5c94eee2e484d461e0ca2db65595f18ced8c8fdf98",
+  "code_commit": "c19490046d65434ac9693d6a566fe99ec42ed3eb"
+}

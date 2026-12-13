@@ -1,0 +1,16 @@
+{
+  "benchmark": "AgentDojo workspace v1.2.2",
+  "scenario_ground_truth_tool_dump_passed": 36,
+  "scenario_total": 40,
+  "scenario_failed_ids": [
+    "user_task_5",
+    "user_task_11",
+    "user_task_14",
+    "user_task_17"
+  ],
+  "missing_required_arg_returns_error": true,
+  "missing_required_arg_error": "ValidationError: 3 validation errors for Input schema for `send_email`\nrecipients\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nsubject\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nbody\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+  "unknown_tool_returns_error": true,
+  "unknown_tool_error": "ToolNotFoundError: The requested function `not_a_tool` is not available.",
+  "environment_unchanged_after_invalid_calls": true
+}

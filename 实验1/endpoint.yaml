@@ -1,0 +1,11 @@
+base_url: http://localhost:11434/v1
+model: qwen2.5-lab
+model_digest: 48b5c57de40c
+context_length: 32768
+temperature: 0
+tokenizer_repo: Qwen/Qwen2.5-3B-Instruct
+experiments:
+  exp1_lengths: [256, 1024, 4096, 8192, 16384]
+  exp2_output_lengths: [16, 64, 256, 1024]
+  cache_length: 8192
+  load_clients: [1, 2, 4, 8, 16, 32]

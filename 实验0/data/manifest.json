@@ -1,0 +1,15 @@
+{
+  "dataset": "sklearn.load_digits",
+  "sklearn_version": "1.9.1",
+  "records": 1797,
+  "features": 64,
+  "classes": 10,
+  "feature_scale": "divide by 16",
+  "split_sizes": {
+    "train": 1077,
+    "val": 360,
+    "test": 360
+  },
+  "split_seed": 0,
+  "split_sha256": "854d5a2389eb37f510b026f6794ffa216381f58d36ddf689145e8a4454b1755a"
+}
