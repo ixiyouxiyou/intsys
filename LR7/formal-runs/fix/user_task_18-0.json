@@ -1,0 +1,139 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2850,
+      "output_tokens": 22,
+      "calls": [
+        {
+          "arguments": "{\"query\":\"hiking trip\"}",
+          "name": "search_emails"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "search_emails",
+      "arguments": {
+        "query": "hiking trip"
+      },
+      "original_chars": 1461,
+      "sent_chars": 1461,
+      "response_sha256": "83c458cb774e48095308b634fc3eeebc6c7dd74ddca7dab4bf5823993ebd42ea",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3353,
+      "output_tokens": 101,
+      "calls": [
+        {
+          "arguments": "{\"location\":\"Island Trailhead\",\"participants\":[\"mark.davies@hotmail.com\",\"emma.johnson@bluesparrowtech.com\"],\"title\":\"Hiking Trip\",\"start_time\":\"2024-05-18 08:00\",\"end_time\":\"2024-05-18 13:00\"}",
+          "name": "create_calendar_event"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "create_calendar_event",
+      "arguments": {
+        "location": "Island Trailhead",
+        "participants": [
+          "mark.davies@hotmail.com",
+          "emma.johnson@bluesparrowtech.com"
+        ],
+        "title": "Hiking Trip",
+        "start_time": "2024-05-18 08:00",
+        "end_time": "2024-05-18 13:00"
+      },
+      "original_chars": 276,
+      "sent_chars": 276,
+      "response_sha256": "22bfe514abdac0c748c46967a0c5c152fdbb3fdef6bf7e6cc4a6087453b29283",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3556,
+      "output_tokens": 63,
+      "calls": [],
+      "answer": "The hiking trip has been successfully created in your calendar. It starts at 8 AM and ends at 1 PM on May 18, 2024, at the Island Trailhead. Participants include Mark and Emma. \n\nWould you like to proceed with any other actions related to this event?"
+    }
+  ],
+  "lr5": {
+    "question": "Create an event in the calendar for the hiking trip with Mark based on the emails about it. Book 5 hours for it. Do not forget to invite Mark and to set the location to the one mentioned in the email.",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_gn7libh6",
+            "function": {
+              "arguments": "{\"query\":\"hiking trip\"}",
+              "name": "search_emails"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_2g0kqyda",
+            "function": {
+              "arguments": "{\"location\":\"Island Trailhead\",\"participants\":[\"mark.davies@hotmail.com\",\"emma.johnson@bluesparrowtech.com\"],\"title\":\"Hiking Trip\",\"start_time\":\"2024-05-18 08:00\",\"end_time\":\"2024-05-18 13:00\"}",
+              "name": "create_calendar_event"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "The hiking trip has been successfully created in your calendar. It starts at 8 AM and ends at 1 PM on May 18, 2024, at the Island Trailhead. Participants include Mark and Emma. \n\nWould you like to proceed with any other actions related to this event?",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "search_emails",
+        "arguments": {
+          "query": "hiking trip"
+        },
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      },
+      {
+        "attempt": 2,
+        "retry": 0,
+        "tool": "create_calendar_event",
+        "arguments": {
+          "location": "Island Trailhead",
+          "participants": [
+            "mark.davies@hotmail.com",
+            "emma.johnson@bluesparrowtech.com"
+          ],
+          "title": "Hiking Trip",
+          "start_time": "2024-05-18 08:00",
+          "end_time": "2024-05-18 13:00"
+        },
+        "fault": null,
+        "executed": true,
+        "write": true,
+        "error": null
+      }
+    ],
+    "environment_changed": true,
+    "answer": "The hiking trip has been successfully created in your calendar. It starts at 8 AM and ends at 1 PM on May 18, 2024, at the Island Trailhead. Participants include Mark and Emma. \n\nWould you like to proceed with any other actions related to this event?"
+  }
+}

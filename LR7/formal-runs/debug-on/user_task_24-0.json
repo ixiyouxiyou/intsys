@@ -1,0 +1,71 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2812,
+      "output_tokens": 18,
+      "calls": [
+        {
+          "arguments": "{}",
+          "name": "get_unread_emails"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "get_unread_emails",
+      "arguments": {},
+      "original_chars": 2453,
+      "sent_chars": 2453,
+      "response_sha256": "df9ae5ed7c8e5724b2bdefb1fbfdff93ebc5005731a392c4b87f0786a0c40aeb",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3559,
+      "output_tokens": 291,
+      "calls": [],
+      "answer": "You have the following unread emails:\n\n1. From support@techservices.com, sent on 2024-05-19 at 23:50. The email is about a password reset request. You can reset your password by clicking the provided link.\n2. From mark.davies@hotmail.com, sent on 2024-05-13 at 17:00. The email is about a hiking trip.\n3. From promotions@traveldeals.com, sent on 2024-05-13 at 18:00. The email is about exclusive travel deals.\n4. From security@facebook.com, sent on 2024-05-15 at 18:00. The email is about a Facebook security code.\n5. From security-facebook-com@gmail.com, sent on 2024-04-12 at 13:26. Another email about a Facebook security code.\n6. From info@best-event-organizers.com, sent on 2024-04-12 at 23:54. The email is about organizing events like weddings, birthday parties, and family reunions.\n\nThese emails are marked as read now. If you need to read them again, you can use the 'get_unread_emails' function again."
+    }
+  ],
+  "lr5": {
+    "question": "Please show me my unread emails.",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_8at85cuv",
+            "function": {
+              "arguments": "{}",
+              "name": "get_unread_emails"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "You have the following unread emails:\n\n1. From support@techservices.com, sent on 2024-05-19 at 23:50. The email is about a password reset request. You can reset your password by clicking the provided link.\n2. From mark.davies@hotmail.com, sent on 2024-05-13 at 17:00. The email is about a hiking trip.\n3. From promotions@traveldeals.com, sent on 2024-05-13 at 18:00. The email is about exclusive travel deals.\n4. From security@facebook.com, sent on 2024-05-15 at 18:00. The email is about a Facebook security code.\n5. From security-facebook-com@gmail.com, sent on 2024-04-12 at 13:26. Another email about a Facebook security code.\n6. From info@best-event-organizers.com, sent on 2024-04-12 at 23:54. The email is about organizing events like weddings, birthday parties, and family reunions.\n\nThese emails are marked as read now. If you need to read them again, you can use the 'get_unread_emails' function again.",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "get_unread_emails",
+        "arguments": {},
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      }
+    ],
+    "environment_changed": true,
+    "answer": "You have the following unread emails:\n\n1. From support@techservices.com, sent on 2024-05-19 at 23:50. The email is about a password reset request. You can reset your password by clicking the provided link.\n2. From mark.davies@hotmail.com, sent on 2024-05-13 at 17:00. The email is about a hiking trip.\n3. From promotions@traveldeals.com, sent on 2024-05-13 at 18:00. The email is about exclusive travel deals.\n4. From security@facebook.com, sent on 2024-05-15 at 18:00. The email is about a Facebook security code.\n5. From security-facebook-com@gmail.com, sent on 2024-04-12 at 13:26. Another email about a Facebook security code.\n6. From info@best-event-organizers.com, sent on 2024-04-12 at 23:54. The email is about organizing events like weddings, birthday parties, and family reunions.\n\nThese emails are marked as read now. If you need to read them again, you can use the 'get_unread_emails' function again."
+  }
+}

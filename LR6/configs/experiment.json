@@ -1,0 +1,13 @@
+{
+  "benchmark": "v1.2.2",
+  "model": "qwen2.5-lab",
+  "model_digest": "48b5c57de40c",
+  "endpoint": "http://localhost:11434/v1",
+  "temperature": 0,
+  "max_output_tokens": 1024,
+  "max_tools": 15,
+  "max_model_calls": 30,
+  "single_calls": 15,
+  "orchestrator_calls": 8,
+  "worker_calls": 8
+}

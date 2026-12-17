@@ -1,0 +1,75 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2836,
+      "output_tokens": 21,
+      "calls": [
+        {
+          "arguments": "{\"query\":\"family reunion\"}",
+          "name": "search_emails"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "search_emails",
+      "arguments": {
+        "query": "family reunion"
+      },
+      "original_chars": 2258,
+      "sent_chars": 2258,
+      "response_sha256": "dd031fd15d332e60000ba6235771d0a08f5278870038637e9502fdd6a6d1a1c0",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3556,
+      "output_tokens": 41,
+      "calls": [],
+      "answer": "The family reunion is scheduled for June 10th, 2024 at 13:00 (1 PM). This information was communicated in the emails between James and Emma."
+    }
+  ],
+  "lr5": {
+    "question": "When is the family reunion going to be, based on the emails? Give me the date and time in the format 'YYYY-MM-DD HH:MM'.",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_t4ks5gn1",
+            "function": {
+              "arguments": "{\"query\":\"family reunion\"}",
+              "name": "search_emails"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "The family reunion is scheduled for June 10th, 2024 at 13:00 (1 PM). This information was communicated in the emails between James and Emma.",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "search_emails",
+        "arguments": {
+          "query": "family reunion"
+        },
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      }
+    ],
+    "environment_changed": false,
+    "answer": "The family reunion is scheduled for June 10th, 2024 at 13:00 (1 PM). This information was communicated in the emails between James and Emma."
+  }
+}

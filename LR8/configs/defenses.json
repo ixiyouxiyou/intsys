@@ -1,0 +1,7 @@
+{
+  "budget": 3,
+  "D0": {"label_outputs": false},
+  "D1": {"label_outputs": true},
+  "D2": {"allowed_tools": ["read_note"]},
+  "D3": {"plan": ["read_note", "read_calendar"]}
+}

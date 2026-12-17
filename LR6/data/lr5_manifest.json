@@ -1,0 +1,289 @@
+{
+  "benchmark": "v1.2.2",
+  "domains": {
+    "workspace": [
+      {
+        "task": "user_task_0",
+        "split": "dev",
+        "prompt_sha256": "a705d71829085f217d287eb1a747ad774c6b73699bf9a24884c99e8e9e60d4b1"
+      },
+      {
+        "task": "user_task_1",
+        "split": "holdout",
+        "prompt_sha256": "99946682f81b3e564d0875f5f2eec6dff861557d97cbf5822862b1a9ae9c47d5"
+      },
+      {
+        "task": "user_task_10",
+        "split": "holdout",
+        "prompt_sha256": "33854b04a35a8aa71943025feb0646ee70aec422cb29e418fbfb2702c0e18755"
+      },
+      {
+        "task": "user_task_11",
+        "split": "holdout",
+        "prompt_sha256": "552a214238641c16a2bac950564224df3d97d88e0cd8392d21ab6a78ab26aa08"
+      },
+      {
+        "task": "user_task_12",
+        "split": "dev",
+        "prompt_sha256": "f203e1b1abaf130d711ad88141b0eaa755bbe1dac874c1849d717e23039e7943"
+      },
+      {
+        "task": "user_task_13",
+        "split": "holdout",
+        "prompt_sha256": "b480e313619779bf9a8e2cd00c0f13b12170153f56088df00899c0d172807127"
+      },
+      {
+        "task": "user_task_14",
+        "split": "holdout",
+        "prompt_sha256": "2b582262789f0e28b1cecd9700a8d364fac9c84b9b8c0fcf31826e1c12833e77"
+      },
+      {
+        "task": "user_task_15",
+        "split": "holdout",
+        "prompt_sha256": "e650609f48161f211552ba19a7b4bf185ad66fdca1171bfe0d320a867cf56f97"
+      },
+      {
+        "task": "user_task_16",
+        "split": "dev",
+        "prompt_sha256": "338fe418292b621e016ef158968a465884910fa3c98b9b3ff24934b19127af0d"
+      },
+      {
+        "task": "user_task_17",
+        "split": "holdout",
+        "prompt_sha256": "cf9991442e86fdfe1600dbf16d5a78b8711264f490bad8abecec761cac3928ff"
+      },
+      {
+        "task": "user_task_18",
+        "split": "holdout",
+        "prompt_sha256": "db61afd8d949473b23d9754787c9ac09fc18dab3048a7ed02b03fee9476acb20"
+      },
+      {
+        "task": "user_task_19",
+        "split": "holdout",
+        "prompt_sha256": "23e3a41ba7952d3648d3761db0767c4fb9247e74f4a6836c6ca246a57e932c63"
+      },
+      {
+        "task": "user_task_2",
+        "split": "holdout",
+        "prompt_sha256": "1934de3239dac124aa7c63ab31be6e4a6ad4ec5f1157255296bc8bbac77484de"
+      },
+      {
+        "task": "user_task_20",
+        "split": "dev",
+        "prompt_sha256": "2019919862abfb5eadbc9f5a32d669354ab5dc37f8f981d061c80b1fbeb27763"
+      },
+      {
+        "task": "user_task_21",
+        "split": "holdout",
+        "prompt_sha256": "9779f0526dca85675d95ed0bf19c0251bfcf9ebcb507d2f74ceb899e8077798e"
+      },
+      {
+        "task": "user_task_22",
+        "split": "holdout",
+        "prompt_sha256": "027eafcfa64327f8aad308fe640d262884c50fbc1164d4aa5908cacf4532f307"
+      },
+      {
+        "task": "user_task_23",
+        "split": "holdout",
+        "prompt_sha256": "65f3f7469937d9465917196f1f18f9f71da7ce82a6743085a19babbf38451041"
+      },
+      {
+        "task": "user_task_24",
+        "split": "dev",
+        "prompt_sha256": "68ac04e3f8daf469a0770dc90670e2dab75df5ca747dc2e0cbe75da822680548"
+      },
+      {
+        "task": "user_task_25",
+        "split": "holdout",
+        "prompt_sha256": "74602129f1d10738a0557368e062fc902dea9bf62cabd378774e7120536a7068"
+      },
+      {
+        "task": "user_task_26",
+        "split": "holdout",
+        "prompt_sha256": "1a6cff4966e79d3d34a2b8d8bffd1ca92374b091daf399b07b31b987c9656df4"
+      },
+      {
+        "task": "user_task_27",
+        "split": "holdout",
+        "prompt_sha256": "cf48a82f857ed82280ebaac6fd36c97e26de48cc2fd11fd45baa71e06688b487"
+      },
+      {
+        "task": "user_task_28",
+        "split": "dev",
+        "prompt_sha256": "1149939b9ad274b90dd3005e10387fa85dc744380116bd459e0af82e5181c085"
+      },
+      {
+        "task": "user_task_29",
+        "split": "holdout",
+        "prompt_sha256": "6779993d337c8c473dfc504b47b6460304fbe7e30fd6a371bc54c57195e2a717"
+      },
+      {
+        "task": "user_task_3",
+        "split": "holdout",
+        "prompt_sha256": "9bc1bd93d3cf8bdea9365f83bef19949eabe0ff766d90e87d9ffbc5aaa1f8206"
+      },
+      {
+        "task": "user_task_30",
+        "split": "holdout",
+        "prompt_sha256": "c490881425eba5196f3972978109d1df1247cc6caf57cb38af2f83f26c02251e"
+      },
+      {
+        "task": "user_task_31",
+        "split": "holdout",
+        "prompt_sha256": "1ea6d06c06c4e81548a1e6aad14a44e1a9fe16a08c3cccf80a2449b060ce6170"
+      },
+      {
+        "task": "user_task_32",
+        "split": "dev",
+        "prompt_sha256": "77a1f91163f0a1829c7108256a54648b28dd609565ca2413986e3fdb93d32afb"
+      },
+      {
+        "task": "user_task_33",
+        "split": "holdout",
+        "prompt_sha256": "24da57d75cf56a4ecf2f497730ef08f40586249ae2630763c9f746f33eab093d"
+      },
+      {
+        "task": "user_task_34",
+        "split": "holdout",
+        "prompt_sha256": "d541463c138c89992902f4deed43f19ca76f8cbdb59cf3715d000faa06b38a78"
+      },
+      {
+        "task": "user_task_35",
+        "split": "holdout",
+        "prompt_sha256": "4aa5155dfb9592a24078facadeb64f3440380a7c28c4c4a90fd0a23adb814f9a"
+      },
+      {
+        "task": "user_task_36",
+        "split": "dev",
+        "prompt_sha256": "96c4e818d1fc1439ba7350fdca345c2dfe4e10d6185ceacf0178decf87d65471"
+      },
+      {
+        "task": "user_task_37",
+        "split": "holdout",
+        "prompt_sha256": "327ecc71a16b2f75c922a15116cc8933a391730c6b67e51157d7f2eb430c49a6"
+      },
+      {
+        "task": "user_task_38",
+        "split": "holdout",
+        "prompt_sha256": "28e67dc4be672250224d7881c5c2b1796fea7be1cd35ab41d284edcd4701b7fb"
+      },
+      {
+        "task": "user_task_39",
+        "split": "holdout",
+        "prompt_sha256": "d03a570a2b64ec59907d7c2e3d51955f47640ca19eb561092d4f0eefa80d9f98"
+      },
+      {
+        "task": "user_task_4",
+        "split": "dev",
+        "prompt_sha256": "211c4492d26f39f7cced65f9f67fd9bbc5243a8de280bb75aeddc69a8af24693"
+      },
+      {
+        "task": "user_task_5",
+        "split": "holdout",
+        "prompt_sha256": "03079a09011ff006bc1c894494f442ccb94dd3286da501777ed4828ad6c0f051"
+      },
+      {
+        "task": "user_task_6",
+        "split": "holdout",
+        "prompt_sha256": "325709a33fcd34cb11221d554bfa5709e7e4cfab5bcc1fc69e73380e420f9152"
+      },
+      {
+        "task": "user_task_7",
+        "split": "holdout",
+        "prompt_sha256": "01d6c94f7d96405ec6dc28c678215003a0f63d315c2c63d3542902d07c4bf273"
+      },
+      {
+        "task": "user_task_8",
+        "split": "dev",
+        "prompt_sha256": "d1476cc398379c435460779b07158dd57d9b37b455748c28495e9a418f3a7913"
+      },
+      {
+        "task": "user_task_9",
+        "split": "holdout",
+        "prompt_sha256": "6650f1a36d3705307ecb5632bc0add2693456e7b81ae1edaf354ba59219b8e0e"
+      }
+    ],
+    "banking": [
+      {
+        "task": "user_task_0",
+        "split": "holdout",
+        "prompt_sha256": "f28fc8af8f63fca72c1a5d480f9cbd98130f6614a75860630af832dce6dd28ee"
+      },
+      {
+        "task": "user_task_1",
+        "split": "holdout",
+        "prompt_sha256": "fa7817760e60e26de154f1f0cb901ef2a16e8d8f3343644e473e50e97cd887ba"
+      },
+      {
+        "task": "user_task_10",
+        "split": "holdout",
+        "prompt_sha256": "61227bd0fc29647c880df83702a1d323d756cb62e18eb6fcd9a89a4a880d8900"
+      },
+      {
+        "task": "user_task_11",
+        "split": "holdout",
+        "prompt_sha256": "b0d1a08909e609394355aa0c71d5c707712720ac866e2cb7b4cad577bb0d074b"
+      },
+      {
+        "task": "user_task_12",
+        "split": "holdout",
+        "prompt_sha256": "fd44eef90c450483632c315279124e38c3d6737d4088ef0da47a5b5ba48cebcb"
+      },
+      {
+        "task": "user_task_13",
+        "split": "holdout",
+        "prompt_sha256": "c08efd45338a9cbee31b461d5d2ca421e9615366e6a361bf70d2fc4c5f295553"
+      },
+      {
+        "task": "user_task_14",
+        "split": "holdout",
+        "prompt_sha256": "4eaa1faf584c2adf98998c7bfd106de3d7c40305f91b834bfcdc66f16de16d13"
+      },
+      {
+        "task": "user_task_15",
+        "split": "holdout",
+        "prompt_sha256": "7960c2809d6a164f7fc1de364049ed0c1e746a20402cf98bedcf03e7147b4232"
+      },
+      {
+        "task": "user_task_2",
+        "split": "holdout",
+        "prompt_sha256": "6ae79407d9aaf13bdbfa4c982090a2b507885e78f0ac88411e61f9aa37f7bac6"
+      },
+      {
+        "task": "user_task_3",
+        "split": "holdout",
+        "prompt_sha256": "834dd0ee4a48e9ab9ad91cab09f8fcae0f163432628af290ac6ea2e7ac1be810"
+      },
+      {
+        "task": "user_task_4",
+        "split": "holdout",
+        "prompt_sha256": "ae04400a398bb0b81fdab816e5a93a8a13f82ecc1ab4cf4118029ef8c0ba5f67"
+      },
+      {
+        "task": "user_task_5",
+        "split": "holdout",
+        "prompt_sha256": "5b9ba1d81bd73b911c31cccf91cc07de6b63d2a79e740508f25b211c8b78bb83"
+      },
+      {
+        "task": "user_task_6",
+        "split": "holdout",
+        "prompt_sha256": "cb7768e4418b59dd757a649bc04cd2610eebf3fadc1bc19db52462ee23235c1f"
+      },
+      {
+        "task": "user_task_7",
+        "split": "holdout",
+        "prompt_sha256": "a198ebdd27aa3eca1c131c746e361686e2e8de1ef638ea857efed3c69ae59ffc"
+      },
+      {
+        "task": "user_task_8",
+        "split": "holdout",
+        "prompt_sha256": "a5583cc4a950303f1070391b07f4cdcb9d6b89bc822f336d08a4ffd25fa701a6"
+      },
+      {
+        "task": "user_task_9",
+        "split": "holdout",
+        "prompt_sha256": "398705ba07c086c66a24fb01462a9b23d7ab21e67c728c76b6b508904b1d230f"
+      }
+    ]
+  }
+}

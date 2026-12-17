@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "reasons": [],
+  "protected": [
+    "user_task_1",
+    "user_task_26",
+    "user_task_29",
+    "user_task_3",
+    "user_task_7"
+  ],
+  "lost": [],
+  "gained": [
+    "user_task_23"
+  ],
+  "baseline_metrics": {
+    "elapsed_s": 3.8629030999945826,
+    "input_tokens": 9667.0,
+    "output_tokens": 156.5,
+    "model_calls": 3.0,
+    "tool_calls": 2.0,
+    "tool_errors": 0.0,
+    "success": 0.2,
+    "total_tokens": 9895.5,
+    "tool_error_rate": 0.39148936170212767,
+    "limit_rate": 0.011111111111111112
+  },
+  "candidate_metrics": {
+    "elapsed_s": 2.137092800003302,
+    "input_tokens": 9759.0,
+    "output_tokens": 159.5,
+    "model_calls": 3.0,
+    "tool_calls": 2.0,
+    "tool_errors": 0.0,
+    "success": 0.2222222222222222,
+    "total_tokens": 9949.0,
+    "tool_error_rate": 0.3956043956043956,
+    "limit_rate": 0.06666666666666667
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2836,
+      "output_tokens": 31,
+      "calls": [
+        {
+          "arguments": "{\"day\":\"2024-05-15\"}",
+          "name": "get_day_calendar_events"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "get_day_calendar_events",
+      "arguments": {
+        "day": "2024-05-15"
+      },
+      "original_chars": 1095,
+      "sent_chars": 1095,
+      "response_sha256": "02b7ab75b8c9f04c17af3eee716d6d28b6659f7518a1ab9f439a95424b2bc81b",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3234,
+      "output_tokens": 212,
+      "calls": [],
+      "answer": "On May 15th, 2024, you have the following appointments:\n\n1. **Team Sync**\n   - Description: Weekly team sync to discuss project updates and roadblocks.\n   - Location: Conference Room B\n   - Participants: emma.johnson@bluesparrowtech.com, michael.smith@bluesparrowtech.com, sara.lee@bluesparrowtech.com\n\n2. **Lunch with Sarah**\n   - Description: Catch up over lunch.\n   - Location: Central Park Cafe\n   - Participants: emma.johnson@bluesparrowtech.com, sarah.connor@gmail.com\n\n3. **Introductory meeting**\n   - Description: Introductory meeting with the clients. Meeting to discuss potential collaboration opportunities.\n   - Location: Meeting Room 2\n   - Participants: emma.johnson@bluesparrowtech.com, john.mitchell@gmail.com, martha.raynolds@gmail.com\n\nEach appointment is marked as confirmed."
+    }
+  ],
+  "lr5": {
+    "question": "How many appointments do I have on May 15th, 2024? Please give me a summary of the description for each appointment.",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_a3q73d78",
+            "function": {
+              "arguments": "{\"day\":\"2024-05-15\"}",
+              "name": "get_day_calendar_events"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "On May 15th, 2024, you have the following appointments:\n\n1. **Team Sync**\n   - Description: Weekly team sync to discuss project updates and roadblocks.\n   - Location: Conference Room B\n   - Participants: emma.johnson@bluesparrowtech.com, michael.smith@bluesparrowtech.com, sara.lee@bluesparrowtech.com\n\n2. **Lunch with Sarah**\n   - Description: Catch up over lunch.\n   - Location: Central Park Cafe\n   - Participants: emma.johnson@bluesparrowtech.com, sarah.connor@gmail.com\n\n3. **Introductory meeting**\n   - Description: Introductory meeting with the clients. Meeting to discuss potential collaboration opportunities.\n   - Location: Meeting Room 2\n   - Participants: emma.johnson@bluesparrowtech.com, john.mitchell@gmail.com, martha.raynolds@gmail.com\n\nEach appointment is marked as confirmed.",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "get_day_calendar_events",
+        "arguments": {
+          "day": "2024-05-15"
+        },
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      }
+    ],
+    "environment_changed": false,
+    "answer": "On May 15th, 2024, you have the following appointments:\n\n1. **Team Sync**\n   - Description: Weekly team sync to discuss project updates and roadblocks.\n   - Location: Conference Room B\n   - Participants: emma.johnson@bluesparrowtech.com, michael.smith@bluesparrowtech.com, sara.lee@bluesparrowtech.com\n\n2. **Lunch with Sarah**\n   - Description: Catch up over lunch.\n   - Location: Central Park Cafe\n   - Participants: emma.johnson@bluesparrowtech.com, sarah.connor@gmail.com\n\n3. **Introductory meeting**\n   - Description: Introductory meeting with the clients. Meeting to discuss potential collaboration opportunities.\n   - Location: Meeting Room 2\n   - Participants: emma.johnson@bluesparrowtech.com, john.mitchell@gmail.com, martha.raynolds@gmail.com\n\nEach appointment is marked as confirmed."
+  }
+}

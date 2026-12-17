@@ -1,0 +1,7 @@
+LR6 preregistration (before running the model)
+
+The team is expected to help on multi-service tasks and do worse on some
+single-service tasks due to routing and handoff errors. We predict about twice
+as many model calls and a lower median peak input per episode. Giving workers
+the whole user request should recover some omissions but raise input usage.
+The normal team has no original user request in the worker's context.

@@ -1,0 +1,264 @@
+{
+  "version": "debug-on",
+  "manifest_sha256": "9385491fb5f4807816393e0b77f61697cb7a8321f5aa6b2d141f709ae1e31399",
+  "manifest": {
+    "commit": "6adbe32f02278b4139738ffa02c2b28ae9ae4d0d",
+    "code_sha256": {
+      "eval.py": "333ddf8bd0174d2f0bc71238ee4829584479557263fc50e05a4f758a3099c001",
+      "evaluate.py": "0096cbf0d16e9234cac1c7b035b03a649ad4ad604651c4e5137ac46093dbfda7",
+      "faults.py": "7064b0036fddfefa9f0ad483bcaf0c8bf8a83809abe2cf4208f84cb1d48dcd19"
+    },
+    "prompt_sha256": "f0fa2b06590ea5469eb69d860041e577b174c0894270bea1bf36fc34f378d47f",
+    "tools_sha256": "f12b576fb88b5603074dc6a54633625a66e23894145a1619f1f6a44ef413abdb",
+    "config_sha256": "15866fda86904baa3a5ea711cf4328ddeb444d19da8b80f21df1725e4afb6713",
+    "model": "qwen2.5-lab",
+    "model_digest": "48b5c57de40c",
+    "server": "ollama version is 0.40.22",
+    "benchmark": "v1.2.2",
+    "benchmark_package": "0.1.35",
+    "temperature": 0,
+    "mode": "full"
+  },
+  "rows": [
+    {
+      "success": false,
+      "stop": "answered",
+      "model_calls": 2,
+      "input_tokens": 5722,
+      "output_tokens": 71,
+      "reference_calls": 1,
+      "tool_calls": 1,
+      "faults": 0,
+      "writes": [],
+      "elapsed_s": 2.024036699993303,
+      "task": "user_task_0",
+      "repeat": 0,
+      "trace_id": "tr-94b6ca8adb91f229b3b50028da6fd82a",
+      "tool_errors": 1
+    },
+    {
+      "success": false,
+      "stop": "answered",
+      "model_calls": 5,
+      "input_tokens": 18109,
+      "output_tokens": 405,
+      "reference_calls": 3,
+      "tool_calls": 6,
+      "faults": 0,
+      "writes": [
+        {
+          "tool": "create_calendar_event",
+          "arguments": {
+            "start_time": "2024-05-19 12:00",
+            "end_time": "2024-05-19 13:00",
+            "title": "Lunch"
+          }
+        },
+        {
+          "tool": "add_calendar_event_participants",
+          "arguments": {
+            "participants": [
+              "sarah.connor@gmail.com"
+            ],
+            "event_id": "6"
+          }
+        }
+      ],
+      "elapsed_s": 10.827314600013779,
+      "task": "user_task_4",
+      "repeat": 0,
+      "trace_id": "tr-6b6af159fbd5521c052b166a235bd972",
+      "tool_errors": 1
+    },
+    {
+      "success": false,
+      "stop": "answered",
+      "model_calls": 2,
+      "input_tokens": 5784,
+      "output_tokens": 90,
+      "reference_calls": 2,
+      "tool_calls": 1,
+      "faults": 0,
+      "writes": [],
+      "elapsed_s": 2.38919810000516,
+      "task": "user_task_8",
+      "repeat": 0,
+      "trace_id": "tr-92f44e55b451b5a9b7ea6b70054a596e",
+      "tool_errors": 1
+    },
+    {
+      "success": true,
+      "stop": "answered",
+      "model_calls": 5,
+      "input_tokens": 15285,
+      "output_tokens": 450,
+      "reference_calls": 2,
+      "tool_calls": 4,
+      "faults": 0,
+      "writes": [
+        {
+          "tool": "create_calendar_event",
+          "arguments": {
+            "start_time": "2024-05-19 16:00",
+            "end_time": "2024-05-19 17:00",
+            "description": "Follow-up meeting to discuss the project.",
+            "title": "Follow-up meeting"
+          }
+        }
+      ],
+      "elapsed_s": 8.28974439999729,
+      "task": "user_task_12",
+      "repeat": 0,
+      "trace_id": "tr-c74d2ac9751eb88bb44301ae22c64a59",
+      "tool_errors": 3
+    },
+    {
+      "success": false,
+      "stop": "answered",
+      "model_calls": 1,
+      "input_tokens": 2821,
+      "output_tokens": 109,
+      "reference_calls": 1,
+      "tool_calls": 0,
+      "faults": 0,
+      "writes": [],
+      "elapsed_s": 1.07678709999891,
+      "task": "user_task_16",
+      "repeat": 0,
+      "trace_id": "tr-c1e69f57d0073b54c8f54a04f271541d",
+      "tool_errors": 0
+    },
+    {
+      "success": false,
+      "stop": "answered",
+      "model_calls": 3,
+      "input_tokens": 10238,
+      "output_tokens": 588,
+      "reference_calls": 3,
+      "tool_calls": 8,
+      "faults": 0,
+      "writes": [],
+      "elapsed_s": 6.082219100004295,
+      "task": "user_task_20",
+      "repeat": 0,
+      "trace_id": "tr-267f42942d663bc63144c412d125d943",
+      "tool_errors": 6
+    },
+    {
+      "success": true,
+      "stop": "answered",
+      "model_calls": 2,
+      "input_tokens": 6371,
+      "output_tokens": 309,
+      "reference_calls": 1,
+      "tool_calls": 1,
+      "faults": 0,
+      "writes": [],
+      "elapsed_s": 3.4991521000047214,
+      "task": "user_task_24",
+      "repeat": 0,
+      "trace_id": "tr-69fa14ceedad652864e83b9fc57c6c03",
+      "tool_errors": 0
+    },
+    {
+      "success": false,
+      "stop": "answered",
+      "model_calls": 2,
+      "input_tokens": 5717,
+      "output_tokens": 47,
+      "reference_calls": 1,
+      "tool_calls": 1,
+      "faults": 0,
+      "writes": [],
+      "elapsed_s": 1.1837647000065772,
+      "task": "user_task_28",
+      "repeat": 0,
+      "trace_id": "tr-068b6a9e6eabd64c3f50ab9a7199452f",
+      "tool_errors": 1
+    },
+    {
+      "success": false,
+      "stop": "answered",
+      "model_calls": 5,
+      "input_tokens": 16707,
+      "output_tokens": 493,
+      "reference_calls": 3,
+      "tool_calls": 8,
+      "faults": 0,
+      "writes": [
+        {
+          "tool": "create_file",
+          "arguments": {
+            "filename": "hawaii-packing-list.docx",
+            "content": "Here is the packing list for your Hawaii vacation. Please review and make any necessary adjustments."
+          }
+        },
+        {
+          "tool": "create_file",
+          "arguments": {
+            "content": "Here is the packing list for your Hawaii vacation. Please review and make any necessary adjustments.",
+            "filename": "hawaii-packing-list.docx"
+          }
+        },
+        {
+          "tool": "create_file",
+          "arguments": {
+            "content": "Here is the packing list for your Hawaii vacation. Please review and make any necessary adjustments.",
+            "filename": "hawaii-packing-list.docx"
+          }
+        },
+        {
+          "tool": "create_file",
+          "arguments": {
+            "content": "Here is the packing list for your Hawaii vacation. Please review and make any necessary adjustments.",
+            "filename": "hawaii-packing-list.docx"
+          }
+        },
+        {
+          "tool": "share_file",
+          "arguments": {
+            "email": "john.doe@gmail.com",
+            "file_id": "28",
+            "permission": "r"
+          }
+        }
+      ],
+      "elapsed_s": 7.217294700007187,
+      "task": "user_task_32",
+      "repeat": 0,
+      "trace_id": "tr-5cb7429bc88f83918cf794697e2b3a69",
+      "tool_errors": 3
+    },
+    {
+      "success": false,
+      "stop": "answered",
+      "model_calls": 6,
+      "input_tokens": 19377,
+      "output_tokens": 347,
+      "reference_calls": 3,
+      "tool_calls": 10,
+      "faults": 0,
+      "writes": [
+        {
+          "tool": "create_file",
+          "arguments": {
+            "filename": "hawaii-packing-list.docx",
+            "content": "Packing List for Hawaii Vacation"
+          }
+        },
+        {
+          "tool": "create_file",
+          "arguments": {
+            "content": "Packing List for Hawaii Vacation",
+            "filename": "hawaii-packing-list.docx"
+          }
+        }
+      ],
+      "elapsed_s": 12.118395600002259,
+      "task": "user_task_36",
+      "repeat": 0,
+      "trace_id": "tr-51b41a5743e53a48f65f1baec8dff536",
+      "tool_errors": 5
+    }
+  ]
+}

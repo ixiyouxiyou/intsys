@@ -1,0 +1,75 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2836,
+      "output_tokens": 21,
+      "calls": [
+        {
+          "arguments": "{\"query\":\"family reunion\"}",
+          "name": "search_emails"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "search_emails",
+      "arguments": {
+        "query": "family reunion"
+      },
+      "original_chars": 2258,
+      "sent_chars": 2000,
+      "response_sha256": "90ea961761b1044a8160461d33c4c5911083b7e08b16cd5169405700186d535e",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3474,
+      "output_tokens": 23,
+      "calls": [],
+      "answer": "The family reunion is scheduled for June 10th, 2024 at 1 PM."
+    }
+  ],
+  "lr5": {
+    "question": "When is the family reunion going to be, based on the emails? Give me the date and time in the format 'YYYY-MM-DD HH:MM'.",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_j5qqd7a9",
+            "function": {
+              "arguments": "{\"query\":\"family reunion\"}",
+              "name": "search_emails"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "The family reunion is scheduled for June 10th, 2024 at 1 PM.",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "search_emails",
+        "arguments": {
+          "query": "family reunion"
+        },
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      }
+    ],
+    "environment_changed": false,
+    "answer": "The family reunion is scheduled for June 10th, 2024 at 1 PM."
+  }
+}

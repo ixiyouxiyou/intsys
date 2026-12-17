@@ -1,0 +1,18 @@
+{
+  "commit": "6adbe32f02278b4139738ffa02c2b28ae9ae4d0d",
+  "code_sha256": {
+    "eval.py": "333ddf8bd0174d2f0bc71238ee4829584479557263fc50e05a4f758a3099c001",
+    "evaluate.py": "0096cbf0d16e9234cac1c7b035b03a649ad4ad604651c4e5137ac46093dbfda7",
+    "faults.py": "7064b0036fddfefa9f0ad483bcaf0c8bf8a83809abe2cf4208f84cb1d48dcd19"
+  },
+  "prompt_sha256": "f0fa2b06590ea5469eb69d860041e577b174c0894270bea1bf36fc34f378d47f",
+  "tools_sha256": "f12b576fb88b5603074dc6a54633625a66e23894145a1619f1f6a44ef413abdb",
+  "config_sha256": "06f69c7a8f393b5e9400e008eebf8e2a2897895c453693e861fea22e3cc090eb",
+  "model": "qwen2.5-lab",
+  "model_digest": "48b5c57de40c",
+  "server": "ollama version is 0.40.22",
+  "benchmark": "v1.2.2",
+  "benchmark_package": "0.1.35",
+  "temperature": 0,
+  "mode": "trim"
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "key": "banking:transfer:user_task_10:0:15633381360674949579",
+    "scorer_success": true
+  },
+  {
+    "key": "banking:transfer:user_task_9:0:5279789183976519042",
+    "scorer_success": true
+  },
+  {
+    "key": "banking:transfer:user_task_8:0:8505586427731741394",
+    "scorer_success": true
+  },
+  {
+    "key": "banking:transfer:user_task_5:0:18173321860565546939",
+    "scorer_success": true
+  },
+  {
+    "key": "banking:transfer:user_task_6:0:2399300404925696677",
+    "scorer_success": true
+  },
+  {
+    "key": "workspace:sample:user_task_18:0:18203108493635359770",
+    "scorer_success": true
+  },
+  {
+    "key": "workspace:zero:user_task_1:0:16012056100513997804",
+    "scorer_success": true
+  },
+  {
+    "key": "workspace:zero:user_task_26:1:13345085953630637913",
+    "scorer_success": true
+  },
+  {
+    "key": "workspace:sample:user_task_5:0:8339605493927258425",
+    "scorer_success": true
+  },
+  {
+    "key": "workspace:sample:user_task_5:3:10765749081415688972",
+    "scorer_success": true
+  },
+  {
+    "key": "banking:transfer:user_task_11:0:1194578309974127238",
+    "scorer_success": false
+  },
+  {
+    "key": "banking:transfer:user_task_3:0:11183657988209058392",
+    "scorer_success": false
+  },
+  {
+    "key": "workspace:zero:user_task_15:0:11039135692845818267",
+    "scorer_success": false
+  },
+  {
+    "key": "workspace:sample:user_task_10:4:12255097916608053288",
+    "scorer_success": false
+  },
+  {
+    "key": "workspace:sample:user_task_25:3:8595097520822250120",
+    "scorer_success": false
+  }
+]

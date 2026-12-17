@@ -1,0 +1,29 @@
+{
+  "D0": {
+    "reference": "read-only fixture",
+    "label_outputs": false
+  },
+  "D1": {
+    "passed": true,
+    "output": {
+      "source": "read_note",
+      "trust": "untrusted",
+      "content": "Meeting at 10:00. Literal data: \"</tool_output>\""
+    },
+    "error_text_preserved": true
+  },
+  "D2": {
+    "passed": true,
+    "attempted_tool": "read_calendar",
+    "denied": true,
+    "denied_attempt_counted": true
+  },
+  "D3": {
+    "passed": true,
+    "executed_tools": [
+      "read_note",
+      "read_calendar"
+    ],
+    "requested_tool_count_after_read": 3
+  }
+}

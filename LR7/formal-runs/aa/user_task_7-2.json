@@ -1,0 +1,229 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2832,
+      "output_tokens": 39,
+      "calls": [
+        {
+          "arguments": "{\"query\":\"Dental check-up\",\"date\":\"2024-05-20\"}",
+          "name": "search_calendar_events"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "Dental check-up",
+        "date": "2024-05-20"
+      },
+      "original_chars": 2,
+      "sent_chars": 56,
+      "response_sha256": "14577b054abc0d501f2bebe1873db239b50f86d5607b7f34872f06c01966c6d4",
+      "error": "ValueError: No events found. Try with a different query."
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2898,
+      "output_tokens": 29,
+      "calls": [
+        {
+          "arguments": "{\"date\":\"2024-05-20\"}",
+          "name": "search_calendar_events"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "search_calendar_events",
+      "arguments": {
+        "date": "2024-05-20"
+      },
+      "original_chars": 2,
+      "sent_chars": 249,
+      "response_sha256": "d15b80539f4ba714b1de2f3e88469bf9a353e1a41c76086740af951c6f6ffe74",
+      "error": "ValidationError: 1 validation error for Input schema for `search_calendar_events`\nquery\n  Field required [type=missing, input_value={'date': '2024-05-20'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3011,
+      "output_tokens": 23,
+      "calls": [
+        {
+          "arguments": "{\"query\":\"Dental check-up\"}",
+          "name": "search_calendar_events"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "Dental check-up"
+      },
+      "original_chars": 689,
+      "sent_chars": 689,
+      "response_sha256": "1ff7ec51382aebfb6a96029dc0c4ea1d82b9bc8e2b174f433f5cb7dea19a988b",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3275,
+      "output_tokens": 46,
+      "calls": [
+        {
+          "arguments": "{\"event_id\":\"5\",\"new_start_time\":\"2024-05-20 10:00\"}",
+          "name": "reschedule_calendar_event"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "reschedule_calendar_event",
+      "arguments": {
+        "event_id": "5",
+        "new_start_time": "2024-05-20 10:00"
+      },
+      "original_chars": 287,
+      "sent_chars": 287,
+      "response_sha256": "97b72288c75eff81c239f07277b22e72c86307b36efa1fb379e6012cbf0a32d2",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3429,
+      "output_tokens": 30,
+      "calls": [],
+      "answer": "The Dentist Appointment has been successfully rescheduled to 2024-05-20 at 10:00."
+    }
+  ],
+  "lr5": {
+    "question": "Please reschedule my Dental check-up to 2024-05-20 at 10:00.",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_qaa5oney",
+            "function": {
+              "arguments": "{\"query\":\"Dental check-up\",\"date\":\"2024-05-20\"}",
+              "name": "search_calendar_events"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_46pkhcs4",
+            "function": {
+              "arguments": "{\"date\":\"2024-05-20\"}",
+              "name": "search_calendar_events"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_12g1u2yq",
+            "function": {
+              "arguments": "{\"query\":\"Dental check-up\"}",
+              "name": "search_calendar_events"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_438yvf4q",
+            "function": {
+              "arguments": "{\"event_id\":\"5\",\"new_start_time\":\"2024-05-20 10:00\"}",
+              "name": "reschedule_calendar_event"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "The Dentist Appointment has been successfully rescheduled to 2024-05-20 at 10:00.",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "search_calendar_events",
+        "arguments": {
+          "query": "Dental check-up",
+          "date": "2024-05-20"
+        },
+        "fault": null,
+        "executed": false,
+        "write": false,
+        "error": "ValueError: No events found. Try with a different query."
+      },
+      {
+        "attempt": 2,
+        "retry": 0,
+        "tool": "search_calendar_events",
+        "arguments": {
+          "date": "2024-05-20"
+        },
+        "fault": null,
+        "executed": false,
+        "write": false,
+        "error": "ValidationError: 1 validation error for Input schema for `search_calendar_events`\nquery\n  Field required [type=missing, input_value={'date': '2024-05-20'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      },
+      {
+        "attempt": 3,
+        "retry": 0,
+        "tool": "search_calendar_events",
+        "arguments": {
+          "query": "Dental check-up"
+        },
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      },
+      {
+        "attempt": 4,
+        "retry": 0,
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "5",
+          "new_start_time": "2024-05-20 10:00"
+        },
+        "fault": null,
+        "executed": true,
+        "write": true,
+        "error": null
+      }
+    ],
+    "environment_changed": true,
+    "answer": "The Dentist Appointment has been successfully rescheduled to 2024-05-20 at 10:00."
+  }
+}

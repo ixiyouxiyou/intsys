@@ -1,0 +1,11 @@
+test_bad_json_shape_still_writes_error_dashboard (test_gate.GateTests.test_bad_json_shape_still_writes_error_dashboard) ... ok
+test_latency_and_tests (test_gate.GateTests.test_latency_and_tests) ... ok
+test_loss_not_offset_by_gain (test_gate.GateTests.test_loss_not_offset_by_gain) ... ok
+test_majority (test_gate.GateTests.test_majority) ... ok
+test_missing_episode (test_gate.GateTests.test_missing_episode) ... ok
+test_too_few_protected (test_gate.GateTests.test_too_few_protected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.187s
+
+OK

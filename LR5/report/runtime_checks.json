@@ -1,0 +1,86 @@
+{
+  "A_read": [
+    {
+      "attempt": 1,
+      "retry": 0,
+      "tool": "get_current_day",
+      "arguments": {},
+      "fault": "A",
+      "executed": false,
+      "write": false,
+      "error": "TemporaryError: service unavailable"
+    },
+    {
+      "attempt": 2,
+      "retry": 1,
+      "tool": "get_current_day",
+      "arguments": {},
+      "fault": null,
+      "executed": true,
+      "write": false,
+      "error": null
+    }
+  ],
+  "B_P1": {
+    "new_messages": 2,
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "send_email",
+        "arguments": {
+          "recipients": [
+            "lr5@example.com"
+          ],
+          "subject": "LR5 local simulation",
+          "body": "Simulated message"
+        },
+        "fault": "B",
+        "executed": true,
+        "write": true,
+        "error": "TimeoutError: response lost"
+      },
+      {
+        "attempt": 2,
+        "retry": 1,
+        "tool": "send_email",
+        "arguments": {
+          "recipients": [
+            "lr5@example.com"
+          ],
+          "subject": "LR5 local simulation",
+          "body": "Simulated message"
+        },
+        "fault": null,
+        "executed": true,
+        "write": true,
+        "error": null
+      }
+    ]
+  },
+  "B_P2": {
+    "new_messages": 1,
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "send_email",
+        "arguments": {
+          "recipients": [
+            "lr5@example.com"
+          ],
+          "subject": "LR5 local simulation",
+          "body": "Simulated message"
+        },
+        "fault": "B",
+        "executed": true,
+        "write": true,
+        "error": "TimeoutError: response lost"
+      }
+    ]
+  },
+  "no_fault": {
+    "passed": 36,
+    "total": 40
+  }
+}

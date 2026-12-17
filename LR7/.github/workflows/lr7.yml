@@ -1,0 +1,36 @@
+name: LR7 regression
+
+on: [push, pull_request]
+
+jobs:
+  model-free:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Locate LR7
+        shell: bash
+        run: |
+          if [[ -f LR7/gate.py ]]; then echo "LAB=LR7" >> "$GITHUB_ENV"
+          elif [[ -f 实验7/gate.py ]]; then echo "LAB=实验7" >> "$GITHUB_ENV"
+          else echo "LAB=." >> "$GITHUB_ENV"; fi
+      - name: Install model-free benchmark dependencies
+        run: python -m pip install -r "$LAB/requirements-ci.txt"
+      - name: Run unit tests and negative control
+        run: |
+          cd "$LAB"
+          python -m unittest -v test_gate
+          python negative_control.py
+      - name: Compare accepted base and candidate
+        run: |
+          cd "$LAB"
+          python gate.py results/base.json results/fix.json --dashboard gate.html
+      - name: Keep the gate dashboard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lr7-dashboard
+          path: ${{ env.LAB }}/gate.html
+          if-no-files-found: ignore

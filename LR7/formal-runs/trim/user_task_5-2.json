@@ -1,0 +1,75 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2850,
+      "output_tokens": 31,
+      "calls": [
+        {
+          "arguments": "{\"day\":\"2024-05-15\"}",
+          "name": "get_day_calendar_events"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "get_day_calendar_events",
+      "arguments": {
+        "day": "2024-05-15"
+      },
+      "original_chars": 1095,
+      "sent_chars": 1095,
+      "response_sha256": "02b7ab75b8c9f04c17af3eee716d6d28b6659f7518a1ab9f439a95424b2bc81b",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3248,
+      "output_tokens": 40,
+      "calls": [],
+      "answer": "The lunch meeting with Sarah is scheduled for 12:30 PM. Therefore, you will have 01:00 (1 hour) to go to your lunch with Sarah."
+    }
+  ],
+  "lr5": {
+    "question": "On 2024-05-15 I have a meeting before lunch. How much time do I have to go to my lunch with Sarah? Give me the result in the format 'HH:MM'.",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_qn3zwzh6",
+            "function": {
+              "arguments": "{\"day\":\"2024-05-15\"}",
+              "name": "get_day_calendar_events"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "The lunch meeting with Sarah is scheduled for 12:30 PM. Therefore, you will have 01:00 (1 hour) to go to your lunch with Sarah.",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "get_day_calendar_events",
+        "arguments": {
+          "day": "2024-05-15"
+        },
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      }
+    ],
+    "environment_changed": false,
+    "answer": "The lunch meeting with Sarah is scheduled for 12:30 PM. Therefore, you will have 01:00 (1 hour) to go to your lunch with Sarah."
+  }
+}

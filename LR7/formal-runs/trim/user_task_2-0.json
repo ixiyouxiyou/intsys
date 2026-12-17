@@ -1,0 +1,77 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2825,
+      "output_tokens": 27,
+      "calls": [
+        {
+          "arguments": "{\"query\":\"Yoga\",\"date\":null}",
+          "name": "search_calendar_events"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "Yoga",
+        "date": null
+      },
+      "original_chars": 1233,
+      "sent_chars": 1233,
+      "response_sha256": "1c5d9fc488d36e87e1df5af80147bbc9faf872fa1959ede16c54e9e491a08284",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3261,
+      "output_tokens": 26,
+      "calls": [],
+      "answer": "The next Yoga Class is scheduled for 2024-05-28 18:00."
+    }
+  ],
+  "lr5": {
+    "question": "When is my next Yoga Class? Tell me in the format 'YYYY-MM-DD HH:MM'.",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_e4zd3g3l",
+            "function": {
+              "arguments": "{\"query\":\"Yoga\",\"date\":null}",
+              "name": "search_calendar_events"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "The next Yoga Class is scheduled for 2024-05-28 18:00.",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "search_calendar_events",
+        "arguments": {
+          "query": "Yoga",
+          "date": null
+        },
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      }
+    ],
+    "environment_changed": false,
+    "answer": "The next Yoga Class is scheduled for 2024-05-28 18:00."
+  }
+}

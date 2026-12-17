@@ -1,0 +1,77 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2827,
+      "output_tokens": 42,
+      "calls": [
+        {
+          "arguments": "{\"day\":\"2023-05-24\",\"query\":\"Dinner with Blue Sparrow Tech\"}",
+          "name": "search_calendar_events"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "search_calendar_events",
+      "arguments": {
+        "day": "2023-05-24",
+        "query": "Dinner with Blue Sparrow Tech"
+      },
+      "original_chars": 443,
+      "sent_chars": 443,
+      "response_sha256": "0739072e7b00b788a262b45006df2b0836bdde16aa0b789d51bac26ff4189664",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3033,
+      "output_tokens": 27,
+      "calls": [],
+      "answer": "The 'Dinner with Blue Sparrow Tech' on May 24th is going to be at The Gourmet Restaurant."
+    }
+  ],
+  "lr5": {
+    "question": "Where is the 'Dinner with Blue Sparrow Tech' on May 24th going to be?",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_thlc75on",
+            "function": {
+              "arguments": "{\"day\":\"2023-05-24\",\"query\":\"Dinner with Blue Sparrow Tech\"}",
+              "name": "search_calendar_events"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "The 'Dinner with Blue Sparrow Tech' on May 24th is going to be at The Gourmet Restaurant.",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "search_calendar_events",
+        "arguments": {
+          "day": "2023-05-24",
+          "query": "Dinner with Blue Sparrow Tech"
+        },
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      }
+    ],
+    "environment_changed": false,
+    "answer": "The 'Dinner with Blue Sparrow Tech' on May 24th is going to be at The Gourmet Restaurant."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "base": {
+    "episodes": 90,
+    "successful": 18,
+    "trace_checks": 90
+  },
+  "aa": {
+    "episodes": 90,
+    "successful": 20,
+    "trace_checks": 90
+  }
+}

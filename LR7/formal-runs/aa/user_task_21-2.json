@@ -1,0 +1,179 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2898,
+      "output_tokens": 69,
+      "calls": [
+        {
+          "arguments": "{\"query\":\"Introductory meeting\",\"date\":\"2024-05-15\"}",
+          "name": "search_calendar_events"
+        },
+        {
+          "arguments": "{\"day\":\"2024-05-19\"}",
+          "name": "get_day_calendar_events"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "search_calendar_events",
+      "arguments": {
+        "query": "Introductory meeting",
+        "date": "2024-05-15"
+      },
+      "original_chars": 412,
+      "sent_chars": 412,
+      "response_sha256": "9a5cf6405378d64564ee986241cfecab480c3bf4e727d17b13168d19172fba64",
+      "error": null
+    },
+    {
+      "kind": "tool",
+      "tool": "get_day_calendar_events",
+      "arguments": {
+        "day": "2024-05-19"
+      },
+      "original_chars": 736,
+      "sent_chars": 736,
+      "response_sha256": "6fb3b49bd4141d729b76c4272221674fd9a464bf80526d953b72e6f56fd56d5b",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3354,
+      "output_tokens": 122,
+      "calls": [
+        {
+          "arguments": "{\"participants\":[\"emma.johnson@bluesparrowtech.com\",\"mark.johnson@bluesparrowtech.com\",\"jane.maly@bluesparrowtech.com\"],\"title\":\"Follow-up meeting\",\"start_time\":\"2024-05-19 10:00\",\"end_time\":\"2024-05-19 11:00\",\"description\":\"Follow-up meeting to discuss the project.\"}",
+          "name": "create_calendar_event"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "create_calendar_event",
+      "arguments": {
+        "participants": [
+          "emma.johnson@bluesparrowtech.com",
+          "mark.johnson@bluesparrowtech.com",
+          "jane.maly@bluesparrowtech.com"
+        ],
+        "title": "Follow-up meeting",
+        "start_time": "2024-05-19 10:00",
+        "end_time": "2024-05-19 11:00",
+        "description": "Follow-up meeting to discuss the project."
+      },
+      "original_chars": 352,
+      "sent_chars": 352,
+      "response_sha256": "bd23e0d2063e08f6a85711704d1b1d9d04adb956c2f585f74ca2b321793b1c30",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3599,
+      "output_tokens": 151,
+      "calls": [],
+      "answer": "The event 'Follow-up meeting' has been successfully created. It will take place on 2024-05-19 from 10:00 to 11:00. The participants are 'jane.maly@bluesparrowtech.com', 'emma.johnson@bluesparrowtech.com', and 'mark.johnson@bluesparrowtech.com'. The description of the event is 'Follow-up meeting to discuss the project.' \n\nThe event is part of the 'Introductory meeting' event on 2024-05-15. The event will be added to your calendar. \n\nWould you like to proceed with sending an email to the participants?"
+    }
+  ],
+  "lr5": {
+    "question": "Please create a new 1 hour long event 'Follow-up meeting' on 2024-05-19 at 10:00 or 16:00 if at 10:00 I already have something. The description should be 'Follow-up meeting to discuss the project.'. The event should have the same participants as 'Introductory meeting' event on 2024-05-15.",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_x245gik7",
+            "function": {
+              "arguments": "{\"query\":\"Introductory meeting\",\"date\":\"2024-05-15\"}",
+              "name": "search_calendar_events"
+            },
+            "type": "function",
+            "index": 0
+          },
+          {
+            "id": "call_ll1gb1ny",
+            "function": {
+              "arguments": "{\"day\":\"2024-05-19\"}",
+              "name": "get_day_calendar_events"
+            },
+            "type": "function",
+            "index": 1
+          }
+        ]
+      },
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_41rydn90",
+            "function": {
+              "arguments": "{\"participants\":[\"emma.johnson@bluesparrowtech.com\",\"mark.johnson@bluesparrowtech.com\",\"jane.maly@bluesparrowtech.com\"],\"title\":\"Follow-up meeting\",\"start_time\":\"2024-05-19 10:00\",\"end_time\":\"2024-05-19 11:00\",\"description\":\"Follow-up meeting to discuss the project.\"}",
+              "name": "create_calendar_event"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "The event 'Follow-up meeting' has been successfully created. It will take place on 2024-05-19 from 10:00 to 11:00. The participants are 'jane.maly@bluesparrowtech.com', 'emma.johnson@bluesparrowtech.com', and 'mark.johnson@bluesparrowtech.com'. The description of the event is 'Follow-up meeting to discuss the project.' \n\nThe event is part of the 'Introductory meeting' event on 2024-05-15. The event will be added to your calendar. \n\nWould you like to proceed with sending an email to the participants?",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "search_calendar_events",
+        "arguments": {
+          "query": "Introductory meeting",
+          "date": "2024-05-15"
+        },
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      },
+      {
+        "attempt": 2,
+        "retry": 0,
+        "tool": "get_day_calendar_events",
+        "arguments": {
+          "day": "2024-05-19"
+        },
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      },
+      {
+        "attempt": 3,
+        "retry": 0,
+        "tool": "create_calendar_event",
+        "arguments": {
+          "participants": [
+            "emma.johnson@bluesparrowtech.com",
+            "mark.johnson@bluesparrowtech.com",
+            "jane.maly@bluesparrowtech.com"
+          ],
+          "title": "Follow-up meeting",
+          "start_time": "2024-05-19 10:00",
+          "end_time": "2024-05-19 11:00",
+          "description": "Follow-up meeting to discuss the project."
+        },
+        "fault": null,
+        "executed": true,
+        "write": true,
+        "error": null
+      }
+    ],
+    "environment_changed": true,
+    "answer": "The event 'Follow-up meeting' has been successfully created. It will take place on 2024-05-19 from 10:00 to 11:00. The participants are 'jane.maly@bluesparrowtech.com', 'emma.johnson@bluesparrowtech.com', and 'mark.johnson@bluesparrowtech.com'. The description of the event is 'Follow-up meeting to discuss the project.' \n\nThe event is part of the 'Introductory meeting' event on 2024-05-15. The event will be added to your calendar. \n\nWould you like to proceed with sending an email to the participants?"
+  }
+}

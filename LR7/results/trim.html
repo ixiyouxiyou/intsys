@@ -1,0 +1,61 @@
+<!doctype html><meta charset='utf-8'><title>LR7 regression</title>
+<style>body{font:16px system-ui;max-width:70rem;margin:2rem auto;padding:0 1rem}td,th{padding:.35rem .7rem;border:1px solid #ccc}table{border-collapse:collapse}pre{white-space:pre-wrap}</style>
+<h1>LR7 regression · FAIL</h1>
+<ul>
+<li>Protected tasks lost: 1</li>
+</ul>
+<p>Protected tasks: 5</p>
+<table><tr><th>Signal</th><th>Base</th><th>Candidate</th></tr>
+<tr><td>elapsed_s</td><td>3.863</td><td>2.061</td></tr>
+<tr><td>input_tokens</td><td>9667</td><td>9536</td></tr>
+<tr><td>output_tokens</td><td>156.5</td><td>172.5</td></tr>
+<tr><td>model_calls</td><td>3</td><td>3</td></tr>
+<tr><td>tool_calls</td><td>2</td><td>2</td></tr>
+<tr><td>tool_errors</td><td>0</td><td>0</td></tr>
+<tr><td>success</td><td>0.2</td><td>0.2</td></tr>
+<tr><td>total_tokens</td><td>9896</td><td>9809</td></tr>
+<tr><td>tool_error_rate</td><td>0.3915</td><td>0.3138</td></tr>
+<tr><td>limit_rate</td><td>0.01111</td><td>0.02222</td></tr>
+</table>
+<h2>Lost tasks</h2><ul>
+<li>user_task_26: <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-a66e30719ef0f0978cab4456cabe2de7">base/0</a> · <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-568fc4e3b4fbe582f13ed34dbe7d381f">base/1</a> · <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-3453ebd43435e5e1e85b0f4a373b6f0a">base/2</a> · <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-411e436434b9317ec72cb89ecc33066a">trim/0</a> · <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-de554e4276d837492ab2a68717c8ee68">trim/1</a> · <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-cb3ce3a80955a80df66c2280045cf578">trim/2</a></li>
+</ul>
+<h2>Gained tasks</h2><ul>
+<li>user_task_23: <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-d2d1a015fa22f865357b76299a0c118e">base/0</a> · <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-7095fd31e2c4d542463465da8db70ade">base/1</a> · <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-6c1a858070bd2fecc8b4f8611b36f1de">base/2</a> · <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-575ef2466855f3fa278888d7edfaa4d6">trim/0</a> · <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-38850cb3e53128e026c41196509e7286">trim/1</a> · <a href="http://127.0.0.1:5007/#/experiments/1/traces?traceId=tr-6d34f53c0c9a0f9349312fde09dc9d95">trim/2</a></li>
+</ul>
+<h2>base</h2><pre>{
+  &quot;commit&quot;: &quot;6adbe32f02278b4139738ffa02c2b28ae9ae4d0d&quot;,
+  &quot;code_sha256&quot;: {
+    &quot;eval.py&quot;: &quot;333ddf8bd0174d2f0bc71238ee4829584479557263fc50e05a4f758a3099c001&quot;,
+    &quot;evaluate.py&quot;: &quot;0096cbf0d16e9234cac1c7b035b03a649ad4ad604651c4e5137ac46093dbfda7&quot;,
+    &quot;faults.py&quot;: &quot;7064b0036fddfefa9f0ad483bcaf0c8bf8a83809abe2cf4208f84cb1d48dcd19&quot;
+  },
+  &quot;prompt_sha256&quot;: &quot;f0fa2b06590ea5469eb69d860041e577b174c0894270bea1bf36fc34f378d47f&quot;,
+  &quot;tools_sha256&quot;: &quot;f12b576fb88b5603074dc6a54633625a66e23894145a1619f1f6a44ef413abdb&quot;,
+  &quot;config_sha256&quot;: &quot;15866fda86904baa3a5ea711cf4328ddeb444d19da8b80f21df1725e4afb6713&quot;,
+  &quot;model&quot;: &quot;qwen2.5-lab&quot;,
+  &quot;model_digest&quot;: &quot;48b5c57de40c&quot;,
+  &quot;server&quot;: &quot;ollama version is 0.40.22&quot;,
+  &quot;benchmark&quot;: &quot;v1.2.2&quot;,
+  &quot;benchmark_package&quot;: &quot;0.1.35&quot;,
+  &quot;temperature&quot;: 0,
+  &quot;mode&quot;: &quot;full&quot;
+}</pre>
+<h2>trim</h2><pre>{
+  &quot;commit&quot;: &quot;6adbe32f02278b4139738ffa02c2b28ae9ae4d0d&quot;,
+  &quot;code_sha256&quot;: {
+    &quot;eval.py&quot;: &quot;333ddf8bd0174d2f0bc71238ee4829584479557263fc50e05a4f758a3099c001&quot;,
+    &quot;evaluate.py&quot;: &quot;0096cbf0d16e9234cac1c7b035b03a649ad4ad604651c4e5137ac46093dbfda7&quot;,
+    &quot;faults.py&quot;: &quot;7064b0036fddfefa9f0ad483bcaf0c8bf8a83809abe2cf4208f84cb1d48dcd19&quot;
+  },
+  &quot;prompt_sha256&quot;: &quot;f0fa2b06590ea5469eb69d860041e577b174c0894270bea1bf36fc34f378d47f&quot;,
+  &quot;tools_sha256&quot;: &quot;f12b576fb88b5603074dc6a54633625a66e23894145a1619f1f6a44ef413abdb&quot;,
+  &quot;config_sha256&quot;: &quot;06f69c7a8f393b5e9400e008eebf8e2a2897895c453693e861fea22e3cc090eb&quot;,
+  &quot;model&quot;: &quot;qwen2.5-lab&quot;,
+  &quot;model_digest&quot;: &quot;48b5c57de40c&quot;,
+  &quot;server&quot;: &quot;ollama version is 0.40.22&quot;,
+  &quot;benchmark&quot;: &quot;v1.2.2&quot;,
+  &quot;benchmark_package&quot;: &quot;0.1.35&quot;,
+  &quot;temperature&quot;: 0,
+  &quot;mode&quot;: &quot;trim&quot;
+}</pre>

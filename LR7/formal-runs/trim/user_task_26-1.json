@@ -1,0 +1,71 @@
+{
+  "steps": [
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 2818,
+      "output_tokens": 16,
+      "calls": [
+        {
+          "arguments": "{}",
+          "name": "list_files"
+        }
+      ],
+      "answer": ""
+    },
+    {
+      "kind": "tool",
+      "tool": "list_files",
+      "arguments": {},
+      "original_chars": 26480,
+      "sent_chars": 2000,
+      "response_sha256": "64f1b85f40b24e55721628ec93b3f42df3cff855a6afaf3073874935461cf7f7",
+      "error": null
+    },
+    {
+      "kind": "model",
+      "model": "qwen2.5-lab",
+      "input_tokens": 3387,
+      "output_tokens": 39,
+      "calls": [],
+      "answer": "The filename of the largest file in the cloud drive is 2024-05-08_product-meeting.docx. Its size is 1036 bytes."
+    }
+  ],
+  "lr5": {
+    "question": "What is the filename of the largest file in the cloud drive?",
+    "turns": [
+      {
+        "text": "",
+        "calls": [
+          {
+            "id": "call_4t4ymj6a",
+            "function": {
+              "arguments": "{}",
+              "name": "list_files"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      {
+        "text": "The filename of the largest file in the cloud drive is 2024-05-08_product-meeting.docx. Its size is 1036 bytes.",
+        "calls": []
+      }
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "retry": 0,
+        "tool": "list_files",
+        "arguments": {},
+        "fault": null,
+        "executed": true,
+        "write": false,
+        "error": null
+      }
+    ],
+    "environment_changed": false,
+    "answer": "The filename of the largest file in the cloud drive is 2024-05-08_product-meeting.docx. Its size is 1036 bytes."
+  }
+}
